@@ -24,7 +24,36 @@ legend{padding:0 9px;color:var(--gold2);font:16px Georgia,serif}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:22px 0 12px}
 .section-head p{margin:4px 0;color:var(--muted);font-size:13px}
 @media(max-width:760px){#app{padding:24px 16px 45px}.overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:15px;min-height:100px}.stat strong{font-size:30px}.tabs{gap:7px}.tabs button{padding:10px 12px;font-size:12px}}
-@media(max-width:390px){.overview{grid-template-columns:1fr 1fr}.stat strong{font-size:26px}}</style></head>
+@media(max-width:390px){.overview{grid-template-columns:1fr 1fr}.stat strong{font-size:26px}}
+.workspace{display:grid;grid-template-columns:218px minmax(0,1fr);gap:24px;align-items:start;margin-top:25px}
+.sidebar{position:sticky;top:18px;background:linear-gradient(160deg,#171e19,#101411);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 18px 42px #0003}
+.side-title{font:15px Georgia,serif;color:var(--gold2);padding:8px 10px 13px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.tabs{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;position:static;background:transparent;backdrop-filter:none;border:0}
+.tabs button{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:10px}
+.tabs button .navdot{width:7px;height:7px;border-radius:50%;background:#68736a;flex:none}
+.tabs button.on .navdot{background:#19150c}
+.tabs .nav-actions{height:1px;background:var(--line);margin:8px 2px}
+.tabs button.action{justify-content:center;text-align:center;margin-top:3px}
+.main-panel{min-width:0;background:linear-gradient(145deg,#141a16d9,#101411d9);border:1px solid #ffffff10;border-radius:18px;padding:25px;box-shadow:0 18px 48px #0002}
+.panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.panel-heading h2{font:27px Georgia,serif;color:var(--gold2);margin:0}
+.panel-heading p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.panel-heading .eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:5px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px}
+.form-grid label{margin:10px 0 15px}
+.form-grid label:has(textarea),.form-grid label:has(.im){grid-column:1/-1}
+.form-grid input,.form-grid textarea{background:#0b100d;border-color:#ffffff1c;border-radius:10px;min-height:47px}
+.form-grid textarea{min-height:100px}
+.item-card{background:linear-gradient(145deg,#1a211c,#111512);border:1px solid var(--line);border-radius:14px;margin:15px 0;padding:18px 20px 17px;box-shadow:0 12px 28px #0002}
+.item-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.item-card-head strong{font:17px Georgia,serif;color:var(--gold2)}
+.item-card-head span{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.add-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.add-row p{color:var(--muted);font-size:13px;margin:0}
+.empty-state{border:1px dashed #d8b56d55;border-radius:12px;padding:28px;text-align:center;color:var(--muted);margin-top:14px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){#app{padding:22px 13px 40px}.workspace{grid-template-columns:1fr;gap:13px}.sidebar{position:static;padding:10px}.side-title{padding:4px 8px 10px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tabs button{justify-content:center;text-align:center;padding:10px 5px;font-size:11px;gap:5px}.tabs button .navdot{display:none}.tabs .nav-actions{display:none}.tabs button.action{margin:0;padding:10px 5px}.main-panel{padding:17px 13px}.panel-heading h2{font-size:24px}.form-grid{grid-template-columns:1fr}.form-grid label:has(textarea),.form-grid label:has(.im){grid-column:auto}.item-card{padding:14px}.overview{margin:15px 0 0}}
+</style></head>
 <body><div id="app"></div><div id="msg"></div><script>
 let C,tok=localStorage.tok||'',tab=0;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -43,11 +72,17 @@ const out=()=>{tok='';localStorage.tok='';login()};
 function fld(b,[p,l,t]){const k=b+p,v=G(C,k)||'';
 if(t=='i')return`<label>${l}<div class="im">${v?`<img src="${esc(v)}">`:''}<input type="file" accept="image/*" data-up="${k}">${v?`<button class="o" data-x="${k}">Remove photo</button>`:''}</div></label>`;
 return`<label>${l}${t=='a'?`<textarea rows="3" data-p="${k}">${esc(v)}</textarea>`:`<input data-p="${k}" value="${esc(v)}">`}</label>`}
-function draw(){const[nm,key,fs]=P[tab];let h=`<h1>Almasi Lounge · Admin</h1><div class="tabs">${P.map((x,i)=>`<button class="${i==tab?'on':'o'}" data-t="${i}">${x[0]}</button>`).join('')}<button data-save style="margin-left:auto">Save &amp; publish</button><button class="o" data-out>Log out</button></div>`;
-if(!key)h+=fs.map(f=>fld('',f)).join('');else{const a=C[key]||[];
-h+=(key=='gallery'?`<label>Add photos (many at once)<input type="file" accept="image/*" multiple data-gal></label>`:`<button data-add="${key}">+ Add</button>`)+a.map((_,i)=>`<fieldset><legend>#${i+1}</legend>${fs.map(f=>fld(`${key}.${i}.`,f)).join('')}<button class="r" data-rm="${key}.${i}">Delete</button></fieldset>`).join('')}
-h+=`<div class="section-head"><div><h2 style="font:24px Georgia,serif;color:#f0d99e;margin:0">Dashboard overview</h2><p>Manage your lounge content and keep your website up to date.</p></div></div><div class="overview"><div class="stat"><small>Services</small><strong>${(C.services||[]).length}</strong></div><div class="stat"><small>Rooms</small><strong>${(C.rooms||[]).length}</strong></div><div class="stat"><small>Gallery photos</small><strong>${(C.gallery||[]).length}</strong></div><div class="stat"><small>Nearby places</small><strong>${(C.near||[]).length}</strong></div></div>`;
-$('#app').innerHTML=h}
+function draw(){
+ const nm=P[tab][0],key=P[tab][1],fs=P[tab][2];
+ const descriptions=['Business details, contact information and main website content.','Manage the outdoor garden section and its photo.','Add and update the services offered at Almasi Lounge.','Manage room details, descriptions and displayed prices.','Upload and organise photos shown in the website gallery.','Manage nearby places and their distance from the lounge.'];
+ let nav=P.map((x,i)=>'<button class="'+(i==tab?'on':'o')+'" data-t="'+i+'"><i class="navdot"></i><span>'+x[0]+'</span></button>').join('');
+ nav+='<div class="nav-actions"></div><button class="action" data-save>Save &amp; publish</button><button class="o action" data-out>Log out</button>';
+ let content='<div class="panel-heading"><div><div class="eyebrow">Almasi Lounge · Content manager</div><h2>'+nm+'</h2><p>'+descriptions[tab]+'</p></div><div class="top-actions"><button data-save>Save changes</button></div></div>';
+ if(!key){content+='<div class="overview"><div class="stat"><small>Services</small><strong>'+(C.services||[]).length+'</strong></div><div class="stat"><small>Rooms</small><strong>'+(C.rooms||[]).length+'</strong></div><div class="stat"><small>Gallery photos</small><strong>'+(C.gallery||[]).length+'</strong></div><div class="stat"><small>Nearby places</small><strong>'+(C.near||[]).length+'</strong></div></div><div class="form-grid">'+fs.map(f=>fld('',f)).join('')+'</div>';}
+ else{const arr=C[key]||[];content+='<div class="add-row"><p>'+arr.length+' item(s) currently saved</p>'+(key==='gallery'?'<label style="margin:0;min-width:190px">Add photos<input type="file" accept="image/*" multiple data-gal></label>':'<button data-add="'+key+'">＋ Add new '+nm.slice(0,-1)+'</button>')+'</div>';
+ content+=arr.length?arr.map((item,i)=>'<fieldset class="item-card"><div class="item-card-head"><strong>'+nm.slice(0,-1)+' '+(i+1)+'</strong><span>Content item</span></div><div class="form-grid">'+fs.map(f=>fld(key+'.'+i+'.',f)).join('')+'</div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="r" data-rm="'+key+'.'+i+'">Delete item</button></div></fieldset>').join(''):'<div class="empty-state">No '+nm.toLowerCase()+' added yet.<br>Use the button above to add your first item.</div>';}
+ $('#app').innerHTML='<h1>Almasi Lounge · Admin</h1><div class="workspace"><aside class="sidebar"><div class="side-title">MANAGEMENT MENU</div><div class="tabs">'+nav+'</div></aside><main class="main-panel">'+content+'</main></div>';
+}
 function login(){$('#app').innerHTML=`<h1>Admin login</h1><label>Password<input id="pw" type="password"></label><button id="go">Log in</button>`;
 $('#go').onclick=async()=>{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('#pw').value})});if(!r.ok)return toast('Wrong password or setup missing');tok=(await r.json()).token;localStorage.tok=tok;start()}}
 async function start(){const r=await fetch('/api/content');C=await r.json();draw()}
