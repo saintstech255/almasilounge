@@ -1,10 +1,30 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Almasi Lounge · Admin</title>
-<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f0f4f2;color:#12211d}#app{max-width:860px;margin:auto;padding:16px}
-h1{font-size:22px;margin:8px 0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;position:sticky;top:0;background:#f0f4f2;padding:8px 0;z-index:2}
-button{font:inherit;padding:9px 16px;border:0;background:#0E2A24;color:#fff;cursor:pointer;border-radius:6px}button.o{background:#fff;color:#0E2A24;border:1px solid #0E2A24}button.on{background:#F0B25A;color:#0E2A24;font-weight:700}button.r{background:#b3261e}
-label{display:grid;gap:3px;margin:10px 0;font-weight:600;font-size:14px}input,textarea{font:inherit;padding:9px;border:1px solid #0005;border-radius:6px;width:100%;box-sizing:border-box}
-fieldset{background:#fff;border:1px solid #0002;border-radius:8px;margin:14px 0;padding:6px 14px 14px}.im img{max-height:140px;display:block;margin-bottom:6px;border-radius:6px}
-#msg{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0E2A24;color:#fff;padding:10px 18px;border-radius:8px;display:none;z-index:9}</style></head>
+<style>:root{color-scheme:dark;--bg:#0b0d0c;--panel:#141816;--panel2:#1b211d;--gold:#d8b56d;--gold2:#f0d99e;--muted:#9ba69e;--line:rgba(216,181,109,.18);--white:#f5f3ed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#263027 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;min-height:100vh}
+#app{max-width:1240px;margin:auto;padding:34px 28px 60px}
+h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,38px);font-weight:500;letter-spacing:.2px;margin:0 0 5px;color:#fff}
+h1:after{content:"";display:block;width:54px;height:2px;background:var(--gold);margin-top:14px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 24px;position:sticky;top:0;background:rgba(11,13,12,.92);backdrop-filter:blur(18px);padding:13px 0;z-index:2;border-bottom:1px solid var(--line)}
+button{font:600 13px/1.2 inherit;padding:11px 17px;border:1px solid var(--line);background:linear-gradient(135deg,#d9b66f,#b9924d);color:#17140d;cursor:pointer;border-radius:9px;transition:.2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+button.o{background:#171d19;color:#e6e2d7;border:1px solid #ffffff18}button.on{background:var(--gold);color:#17140d;border-color:var(--gold);font-weight:800}button.r{background:#512a27;color:#ffd9d3;border-color:#8b4038}
+label{display:grid;gap:8px;margin:16px 0;font-weight:600;font-size:13px;color:#d7d5cc}
+input,textarea{font:400 15px/1.5 inherit;padding:12px 14px;border:1px solid #ffffff20;border-radius:9px;background:#0d110f;color:#fff;width:100%;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b56d18}
+input[type=file]{padding:10px;color:var(--muted)}textarea{resize:vertical}
+fieldset{background:linear-gradient(145deg,#171d19,#111512);border:1px solid var(--line);border-radius:14px;margin:16px 0;padding:12px 20px 20px;box-shadow:0 14px 36px #0003}
+legend{padding:0 9px;color:var(--gold2);font:16px Georgia,serif}
+.im img{max-height:180px;max-width:100%;display:block;margin:4px 0 10px;border-radius:10px;border:1px solid var(--line);object-fit:cover}
+#msg{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e0c17d;color:#17140d;padding:12px 20px;border-radius:10px;display:none;z-index:9;box-shadow:0 10px 35px #0008;font-weight:700}
+.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 30px}
+.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#1a211c,#111512);border:1px solid var(--line);border-radius:15px;padding:19px 20px;min-height:116px;box-shadow:0 14px 30px #0002}
+.stat:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #d8b56d20;border-radius:50%;right:-28px;top:-30px}
+.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700}
+.stat strong{display:block;font:36px/1.2 Georgia,serif;color:var(--gold2);margin-top:10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:22px 0 12px}
+.section-head p{margin:4px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){#app{padding:24px 16px 45px}.overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:15px;min-height:100px}.stat strong{font-size:30px}.tabs{gap:7px}.tabs button{padding:10px 12px;font-size:12px}}
+@media(max-width:390px){.overview{grid-template-columns:1fr 1fr}.stat strong{font-size:26px}}</style></head>
 <body><div id="app"></div><div id="msg"></div><script>
 let C,tok=localStorage.tok||'',tab=0;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -26,6 +46,7 @@ return`<label>${l}${t=='a'?`<textarea rows="3" data-p="${k}">${esc(v)}</textarea
 function draw(){const[nm,key,fs]=P[tab];let h=`<h1>Almasi Lounge · Admin</h1><div class="tabs">${P.map((x,i)=>`<button class="${i==tab?'on':'o'}" data-t="${i}">${x[0]}</button>`).join('')}<button data-save style="margin-left:auto">Save &amp; publish</button><button class="o" data-out>Log out</button></div>`;
 if(!key)h+=fs.map(f=>fld('',f)).join('');else{const a=C[key]||[];
 h+=(key=='gallery'?`<label>Add photos (many at once)<input type="file" accept="image/*" multiple data-gal></label>`:`<button data-add="${key}">+ Add</button>`)+a.map((_,i)=>`<fieldset><legend>#${i+1}</legend>${fs.map(f=>fld(`${key}.${i}.`,f)).join('')}<button class="r" data-rm="${key}.${i}">Delete</button></fieldset>`).join('')}
+h+=`<div class="section-head"><div><h2 style="font:24px Georgia,serif;color:#f0d99e;margin:0">Dashboard overview</h2><p>Manage your lounge content and keep your website up to date.</p></div></div><div class="overview"><div class="stat"><small>Services</small><strong>${(C.services||[]).length}</strong></div><div class="stat"><small>Rooms</small><strong>${(C.rooms||[]).length}</strong></div><div class="stat"><small>Gallery photos</small><strong>${(C.gallery||[]).length}</strong></div><div class="stat"><small>Nearby places</small><strong>${(C.near||[]).length}</strong></div></div>`;
 $('#app').innerHTML=h}
 function login(){$('#app').innerHTML=`<h1>Admin login</h1><label>Password<input id="pw" type="password"></label><button id="go">Log in</button>`;
 $('#go').onclick=async()=>{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('#pw').value})});if(!r.ok)return toast('Wrong password or setup missing');tok=(await r.json()).token;localStorage.tok=tok;start()}}
